@@ -1,0 +1,330 @@
+.fleet-section {
+  --ink-fleet: #141115;
+  --pink-fleet: #ff0876;
+  color: var(--ink-fleet);
+  background: #fff5e3;
+  padding-block: clamp(3.25rem, 6vw, 6rem);
+}
+
+.fleet-section :is(button, summary) { cursor: pointer; }
+.fleet-section :is(button, summary, a):focus-visible {
+  outline: 3px solid #b40050;
+  outline-offset: 3px;
+}
+
+.fleet-top, .fleet-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.fleet-top h2 {
+  margin: 0;
+  font-size: clamp(2.9rem, 5.6vw, 5rem);
+  line-height: 1.12;
+  text-transform: uppercase;
+}
+
+.fleet-top h2:lang(th) { line-height: 1.35; }
+.fleet-top h2 span { color: var(--pink-fleet); }
+
+.fleet-periods {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: 100%;
+  border-radius: 8px;
+  padding: 3px;
+  border: 1.5px solid var(--ink-fleet);
+  background: #fffcf6;
+}
+
+.fleet-periods button, .fleet-filters button {
+  color: var(--ink-fleet);
+  background: transparent;
+  border: 0;
+  min-height: 40px;
+  border-radius: 5px;
+  padding-inline: 3px;
+  font-weight: 700;
+  font-size: clamp(.75rem, 1.25vw, .89rem);
+}
+
+.fleet-periods button[aria-pressed="true"] {
+  background: var(--ink-fleet);
+  color: #fff5e3;
+}
+
+.fleet-toolbar { margin-block: 1.2rem 1.6rem; }
+
+.fleet-filters {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
+  gap: 8px;
+}
+
+.fleet-filters button {
+  border: 1px solid #aea596;
+  border-radius: 999px;
+}
+
+.fleet-filters button[aria-pressed="true"] {
+  background: var(--pink-fleet);
+  border-color: var(--ink-fleet);
+  box-shadow: 1px 2px 0 var(--ink-fleet);
+  color: #0b0b0b;
+}
+
+.fleet-compare {
+  display: none;
+  align-items: center;
+  gap: .5rem;
+  font-size: .875rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.fleet-status, .fleet-pricing thead {
+  position: absolute;
+  overflow: hidden;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  white-space: nowrap;
+}
+
+.fleet-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.75rem, 1.5vw, 1.35rem);
+}
+
+.fleet-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  border: 1.5px solid var(--ink-fleet);
+  background: #fffcf6;
+}
+
+.fleet-photo {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1.5px solid var(--ink-fleet);
+  border-radius: 8px 8px 0 0;
+  aspect-ratio: 3 / 2;
+}
+
+.fleet-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fleet-photo[data-art="false"] img { object-position: center bottom; }
+
+.fleet-card-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: .8rem .65rem;
+}
+
+.fleet-category {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .64rem;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+
+.fleet-category:lang(th) { font-size: .8rem; letter-spacing: 0; }
+
+.fleet-category::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid var(--ink-fleet);
+  background: #00b8f0;
+}
+
+.fleet-category[data-category="Adventure"]::before { background: #ff7029; }
+.fleet-category[data-category="Sport"]::before { background: var(--pink-fleet); }
+.fleet-category[data-category="Off-Road"]::before { background: #ffd166; }
+.fleet-category[data-category="Cars"]::before { background: #92dda5; }
+
+.fleet-card h3 {
+  font-size: clamp(1.14rem, 5.05vw, 1.65rem);
+  line-height: 1.28;
+  margin: .4rem 0 .5rem;
+  text-transform: uppercase;
+}
+
+.fleet-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+}
+
+.fleet-card-bottom p { margin: 0; line-height: 1.35; }
+.fleet-card-bottom strong { font-size: clamp(.8rem, 3.45vw, 1.08rem); }
+.fleet-card-bottom small { font-size: .73rem; color: #65595a; }
+
+.fleet-card-bottom button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: var(--pink-fleet);
+  border: 1.5px solid var(--ink-fleet);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+}
+
+.fleet-card-bottom button::after { content: ''; position: absolute; inset: 0; border-radius: 9px; }
+.fleet-card:focus-within { box-shadow: 3px 4px 0 var(--ink-fleet); }
+
+.fleet-note {
+  font-size: .84rem;
+  color: #594d50;
+  margin: 1.25rem 0;
+  line-height: 1.6;
+}
+
+.fleet-pricing {
+  border-block: 1.5px solid var(--ink-fleet);
+  scroll-margin-top: 95px;
+}
+
+.fleet-pricing summary {
+  display: flex;
+  gap: .7rem;
+  align-items: center;
+  padding-block: 1.15rem;
+  list-style: none;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.fleet-pricing summary::-webkit-details-marker { display: none; }
+.fleet-pricing summary svg { flex: none; }
+.fleet-chevron { margin-left: auto; }
+.fleet-pricing[open] .fleet-chevron { transform: rotate(180deg); }
+.fleet-pricing table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+.fleet-pricing tbody tr {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1fr;
+  gap: .7rem .3rem;
+  font-size: clamp(.77rem, 3.5vw, .94rem);
+  padding-block: 1.1rem;
+  border-top: 1px solid #c4bbae;
+}
+
+.fleet-pricing tbody th, .fleet-quote { grid-column: 1 / -1; }
+.fleet-pricing tbody th { font-size: 1rem; }
+.fleet-pricing td span {
+  display: block;
+  font-size: .78rem;
+  color: #594d50;
+  margin-bottom: .12rem;
+}
+
+@media (min-width: 350px) and (max-width: 574px) {
+  .fleet-card-bottom button,
+  .fleet-card:hover .fleet-card-bottom button {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: 0;
+    border-radius: 9px;
+  }
+  .fleet-card-bottom button svg {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 28px;
+    height: 28px;
+    padding: 4px;
+    background: var(--pink-fleet);
+    border: 1px solid var(--ink-fleet);
+    border-radius: 50%;
+  }
+}
+
+@media (max-width: 349px) {
+  .fleet-grid { grid-template-columns: 1fr; }
+  .fleet-card-info { padding: 1rem; }
+  .fleet-card h3 { font-size: 1.5rem; }
+  .fleet-card-bottom strong { font-size: 1rem; }
+}
+
+@media (min-width: 575px) {
+  .fleet-card-info { padding: 1.15rem; }
+  .fleet-category { font-size: .69rem; }
+  .fleet-card h3 { font-size: clamp(1.5rem, 2vw, 1.85rem); }
+  .fleet-card-bottom strong { font-size: clamp(.98rem, 1.32vw, 1.18rem); }
+  .fleet-card-bottom small { font-size: .84rem; }
+  .fleet-pricing summary { font-size: 1.15rem; }
+}
+
+@media (min-width: 720px) {
+  .fleet-periods { width: min(55%, 27rem); }
+  .fleet-filters { display: flex; flex-wrap: wrap; width: auto; }
+  .fleet-filters button { min-height: 38px; padding-inline: clamp(.85rem, 1.25vw, 1.25rem); }
+  .fleet-toolbar { margin-block: 2rem 1.65rem; }
+  .fleet-pricing thead {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+  .fleet-pricing tbody tr { display: table-row; }
+  .fleet-pricing thead tr { background: #141115; color: #fff5e3; font-size: .8rem; }
+  .fleet-pricing td, .fleet-pricing th { padding: .95rem clamp(.35rem, 1.3vw, 1.15rem); }
+  .fleet-pricing tbody th, .fleet-pricing td { font-size: clamp(.8rem, 1.15vw, 1rem); }
+  .fleet-pricing td span { display: none; }
+}
+
+@media (min-width: 850px) {
+  .fleet-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fleet-compare { display: flex; }
+}
+
+@media (min-width: 1120px) {
+  .fleet-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fleet-section button, .fleet-photo img, .fleet-card, .fleet-chevron {
+    transition: background-color .18s, border-color .18s, box-shadow .18s, transform .25s;
+  }
+}
+
+@media (hover: hover) {
+  .fleet-periods button[aria-pressed="false"]:hover { background: #f6e6cc; }
+  .fleet-filters button:hover { border-color: var(--ink-fleet); }
+  .fleet-card:hover { box-shadow: 3px 4px 0 var(--ink-fleet); }
+  .fleet-card:hover img { transform: scale(1.04); }
+  .fleet-card:hover button { background: #ffd166; }
+  .fleet-compare:hover, .fleet-pricing summary:hover { color: #ac004e; }
+}
